@@ -137,26 +137,30 @@ def gh_api_repo(repo: str) -> dict | None:
     try:
         out = subprocess.run(
             ["gh", "api", f"repos/{repo}"],
-            capture_output=True, text=True, timeout=30, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=30, check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
-    if out.returncode != 0 or not out.stdout.strip():
+    stdout = out.stdout or ""
+    if out.returncode != 0 or not stdout.strip():
         return None
     try:
-        data = json.loads(out.stdout)
+        data = json.loads(stdout)
     except json.JSONDecodeError:
         return None
     topics = data.get("topics")
     if not isinstance(topics, list) or not topics:
         try:
-            t = subprocess.run(
-                ["gh", "api", "-H", "Accept: application/vnd.github+json",
-                 f"repos/{repo}/topics"],
-                capture_output=True, text=True, timeout=30, check=False,
-            )
-            if t.returncode == 0 and t.stdout.strip():
-                topics = json.loads(t.stdout).get("names", [])
+                t = subprocess.run(
+                    ["gh", "api", "-H", "Accept: application/vnd.github+json",
+                     f"repos/{repo}/topics"],
+                    capture_output=True, text=True, encoding="utf-8", errors="replace",
+                    timeout=30, check=False,
+                )
+                t_out = t.stdout or ""
+                if t.returncode == 0 and t_out.strip():
+                    topics = json.loads(t_out).get("names", [])
         except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
             topics = topics or []
     return {
