@@ -1,0 +1,22 @@
+{
+  "_instructions": "复制后填入 0-5 分、证据路径与问题。issues 元素格式：{id, level(P0/P1/P2/P3), dimension, description, case_id, root_cause, fix, owner, target_version}。任何维度无证据则最高 3 分；命中 P0 时该维度记 0 分。",
+  "skill": "example-skill",
+  "version": "0.1.0",
+  "scores": {
+    "T": 0,
+    "R": 0,
+    "A": 0,
+    "C": 0,
+    "E": 0
+  },
+  "evidence": {
+    "T": "reports/example/security-audit.md",
+    "R": "reports/example/eval-cases.csv#R-*",
+    "A": "reports/example/eval-cases.csv#A-*",
+    "C": "reports/example/structure-validation.txt",
+    "E": "reports/example/eval-cases.csv#E-*"
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}

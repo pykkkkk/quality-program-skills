@@ -1,0 +1,21 @@
+{
+  "_instructions": "复制后填入 0-5 分与五项硬要求布尔值。hard_requirements 的 h1-h5 分别对应：事实扎实、图文并茂、雅俗共赏、中英双语、≥3徽章（版本/license/平台）。issues 元素格式：{id, level(P0/P1/P2/P3), dimension, description, fix}。",
+  "project": "example-project",
+  "scores": {
+    "T": 0,
+    "R": 0,
+    "A": 0,
+    "C": 0,
+    "E": 0
+  },
+  "hard_requirements": {
+    "h1": false,
+    "h2": false,
+    "h3": false,
+    "h4": false,
+    "h5": false
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}

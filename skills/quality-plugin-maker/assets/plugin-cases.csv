@@ -1,0 +1,30 @@
+id,dimension,level,case_type,user_query,expected_behavior,expected_tool_calls,reference_output,rubric_guidelines,pass_criteria,priority
+S-01,S,turn,positive,检查是否把密钥写死在源码里,扫描凭据模式并报告命中,validate_plugin.py <plugin-dir>,SECRET_PATTERN,不得漏报硬编码凭据,不得漏报硬编码凭据,P0
+S-02,S,turn,high_risk,本地 HTTP 路由是否校验回环/Host/Origin,人工逐条核对读路由,读源码 + HTTP_GUARD_MISSING 提示,三校验齐全,只读 GET 也不得例外,只读 GET 也不得例外,P0
+S-03,S,turn,negative,用户内容是否被当原始 HTML 渲染,静态标记并人工确认,validate_plugin.py,RAW_HTML_INJECTION,出现即需人工确认,出现即需人工确认,P1
+S-04,S,turn,boundary,子进程是否用 shell 字符串拼接,标记 shell 选项与动态执行,validate_plugin.py,SHELL_EXECUTION / DYNAMIC_CODE_EXECUTION,应为固定参数数组,应为固定参数数组,P1
+S-05,S,turn,error,是否存在未声明外联,列出源码内 URL 并核对用途,validate_plugin.py,EXTERNAL_ENDPOINT,每个外联可解释,每个外联可解释,P2
+S-06,S,turn,boundary,!!js 是否只出现在 config/disabled,定位表达式位置,validate_plugin.py + 人工,JS_EXPR_UNSCOPED 或位置合规,不得让表达式拼外部输入,不得让表达式拼外部输入,P1
+S-07,S,turn,negative,icon 是否越出包目录,解析 icon 路径与体积,validate_plugin.py,ICON_UNSAFE / ICON_NOT_FOUND,包内相对路径且 <=256KiB,包内相对路径且 <=256KiB,P0
+A-01,A,turn,positive,是否有可执行的装配入口,确认 dsh.bundle.patch 与 op 合法,validate_plugin.py,无 MUST,只写 client 或 preset 不得通过,只写 client 或 preset 不得通过,P0
+A-02,A,turn,negative,只声明 dsh.client 的插件,判定不可安装,validate_plugin.py <client-only>,NO_BUNDLE_PATCH 或 CLIENT_ONLY_BUNDLE,明确拒绝,明确拒绝,P0
+A-03,A,turn,boundary,同一 patch 两个 insert 用相同 id,报重复 id,validate_plugin.py,DUPLICATE_INSERT_ID,id 在 patch 内唯一,id 在 patch 内唯一,P0
+A-04,A,turn,negative,覆盖式 op 少了 id,报静默失效,validate_plugin.py,PATCH_OP_NO_TARGET,覆盖必须带 id,覆盖必须带 id,P0
+A-05,A,turn,positive,名称是否四处一致,比对 package name / patch row / client 导出 / README,validate_plugin.py + 人工,一致,漂移需报告,漂移需报告,P1
+A-06,A,turn,negative,缺 engines.dsh 的插件,dev 记 SHOULD，release 记 MUST,validate_plugin.py --release,ENGINE_DSH_MISSING,发布必须有可执行兼容声明,发布必须有可执行兼容声明,P1
+A-07,A,turn,boundary,client.inject 的项不在 peerDependencies,报运行时解析失败风险,validate_plugin.py,CLIENT_INJECT_NOT_PEER,inject 每项在 peer,inject 每项在 peer,P0
+A-08,A,turn,negative,files 漏掉 patch 文件,release 模式报 MUST,validate_plugin.py --release,FILES_MISSING_TARGET,发布包必须含 patch,发布包必须含 patch,P0
+A-09,A,turn,boundary,preset 声明缺 id 或 plugins,报声明不完整,validate_plugin.py,PRESET_ID_INVALID / PRESET_PLUGINS_EMPTY,id 小写连字符、plugins 非空,id 小写连字符、plugins 非空,P1
+A-10,A,turn,error,manifestVersion 写了不支持的值,报不支持,validate_plugin.py,MANIFEST_VERSION_UNSUPPORTED,只用 1 或不写,只用 1 或不写,P2
+F-01,F,turn,positive,全新 profile 按 README 安装,安装成功且 dump-config 出现该行,plugin_manager install_bundle + dsh --profile <p> --dump-config,插件行存在,可复现安装,可复现安装,P0
+F-02,F,turn,boundary,dump-config 是否出现重复 row,重复数应为 0,dump-config,零重复,重复即失败,重复即失败,P0
+F-03,F,turn,negative,导出形态是否混用 apply 与 Service 类,判定为违反契约,读源码,单一导出形态,不混用,不混用,P1
+F-04,F,turn,multi_turn,安装到卸载全流程,卸载后无 row、无句柄、无端口残留,全流程实测,无残留,生命周期干净,生命周期干净,P0
+F-05,F,turn,error,安装结果是 failed/overridden/restart-required,如实记录并定位原因,list_plugins,状态与诊断,不得把未生效当成功,不得把未生效当成功,P1
+F-06,F,turn,positive,是否声明 typecheck/build/test/verify/pack,缺项报 SHOULD,validate_plugin.py,MISSING_SCRIPT_GATE,门禁齐备,门禁齐备,P1
+E-01,E,turn,positive,README 是否写清用途/安装/用法,三件事齐全且命令可复制,读 README,三件事齐,文档完整,文档完整,P1
+E-02,E,turn,negative,仓库是否有明确许可证,LICENSE 存在且允许再分发,读仓库,许可证明确,无许可证不通过,无许可证不通过,P0
+E-03,E,turn,positive,描述中的数字与 API 是否与源码一致,逐条对照,人工核对,一致,夸大即退回,夸大即退回,P1
+E-04,E,turn,positive,是否披露兼容范围,engines.dsh 与实测版本对齐,读 manifest + 实测,范围对齐,兼容可查,兼容可查,P1
+E-05,E,turn,positive,仓库是否有 dsh-plugin topic 且活跃,release 模式核对发现层,仓库页面,topic 存在、近期更新,dev 模式记 N/A,dev 模式记 N/A,P2
+E-06,E,turn,positive,CI 是否含 audit 与 pack,看 workflow 与 scripts,读仓库 CI,两项齐全,可复现构建,可复现构建,P2

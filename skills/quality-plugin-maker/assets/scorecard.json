@@ -1,0 +1,23 @@
+{
+  "_instructions": "复制后填写。mode 决定门禁：dev 只评 E1-E4、门槛 60 分；release 评 E1-E8、门槛 75 分。scores 为 0-5 分；evidence 每维必填一个可追溯路径（缺证据该维最高 3 分）；issues 元素格式：{id, level(P0/P1/P2/P3), dimension, description, case_id, root_cause, fix, target_version}。命中 P0 该维度记 0 分。",
+  "mode": "dev",
+  "plugin": "example-plugin",
+  "version": "0.1.0",
+  "form": "bundle",
+  "compat": "engines.dsh >=0.2.0-rc.1 <0.3.0-0",
+  "scores": {
+    "S": 0,
+    "A": 0,
+    "F": 0,
+    "E": 0
+  },
+  "evidence": {
+    "S": "reports/example/security-audit.md",
+    "A": "reports/example/validate-output.json",
+    "F": "reports/example/install-e2e.md",
+    "E": "reports/example/ecosystem-check.md"
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}

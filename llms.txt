@@ -1,0 +1,12 @@
+# quality-program-skills
+
+> Quality gates and audit skills for Agent skills, READMEs, DeepSeek Harness plugins, and open-source releases; local-first, Python 3 standard library, MIT.
+
+- [README (English)](README.md): overview, facts, install, usage, limitations, license
+- [README (简体中文)](README.zh-CN.md): 中文概览、事实块、安装、用法、限制与许可
+- [Changelog](CHANGELOG.md): released versions of the package
+- [License](LICENSE): MIT license text
+- [quality-open-source](skills/quality-open-source/SKILL.md): privacy, license, academic integrity and discoverability audit before GitHub release
+- [quality-plugin-maker](skills/quality-plugin-maker/SKILL.md): DeepSeek Harness plugin quality gate and security redlines
+- [quality-readme-maker](skills/quality-readme-maker/SKILL.md): README quality gate and bilingual rewrite framework
+- [quality-skill-maker](skills/quality-skill-maker/SKILL.md): skill quality gate, evaluation set and release admission
