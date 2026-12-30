@@ -1,0 +1,22 @@
+{
+  "_instructions": "After copying, fill in 0-5 scores, evidence paths, and issues. Format of an issues element: {id, level(P0/P1/P2/P3), dimension, description, case_id, root_cause, fix, owner, target_version}. Any dimension without evidence is capped at 3; when a P0 issue is hit, that dimension scores 0.",
+  "skill": "example-skill",
+  "version": "0.1.0",
+  "scores": {
+    "T": 0,
+    "R": 0,
+    "A": 0,
+    "C": 0,
+    "E": 0
+  },
+  "evidence": {
+    "T": "reports/example/security-audit.md",
+    "R": "reports/example/eval-cases.csv#R-*",
+    "A": "reports/example/eval-cases.csv#A-*",
+    "C": "reports/example/structure-validation.txt",
+    "E": "reports/example/eval-cases.csv#E-*"
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}

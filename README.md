@@ -4,7 +4,7 @@ quality-program-skills is a collection of four local-first quality gates for Age
 
 [简体中文](README.zh-CN.md)
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](README.md)
 
@@ -25,6 +25,11 @@ quality-program-skills is a collection of four local-first quality gates for Age
 
 ## Features
 
+Two complete, parallel editions ship with identical file sets, rule codes, thresholds, and contracts:
+
+- `skills/` — Chinese edition (中文版)
+- `skills_en/` — Full English edition (全英文版)
+
 | Skill | What it checks |
 | --- | --- |
 | `quality-open-source` | Privacy traces, license compatibility, academic attribution, discoverability, and local git preparation. Never pushes to a remote. |
@@ -37,9 +42,9 @@ quality-program-skills is a collection of four local-first quality gates for Age
 Copy the skill directories you need into your Agent skills folder, then run a check script from the package root:
 
 ```bash
-python skills/quality-skill-maker/scripts/validate_skill.py skills/quality-skill-maker
-python skills/quality-readme-maker/scripts/self_check.py
-python skills/quality-open-source/scripts/audit_release.py skills/quality-open-source
+python skills_en/quality-skill-maker/scripts/validate_skill.py skills_en/quality-skill-maker
+python skills_en/quality-readme-maker/scripts/self_check.py
+python skills_en/quality-open-source/scripts/audit_release.py skills_en/quality-open-source
 ```
 
 Expected result: `validate_skill.py` reports `PASS (0 errors, 0 warnings)`, `self_check.py` reports `"passed": true`, and `audit_release.py` prints rule-pattern hits for human review rather than an automatic verdict.
@@ -50,14 +55,17 @@ Requirements: Python 3.10+ on Windows, macOS, or Linux. No package manager, buil
 
 ```bash
 # Clone the repository, then copy the desired skill directories into your skills folder
-cp -r skills/* <your-skills-dir>/
+cp -r skills_en/* <your-skills-dir>/   # English edition
+# or: cp -r skills/* <your-skills-dir>/  # Chinese edition
 ```
 
-On Windows PowerShell, use `Copy-Item -Recurse` instead of `cp`.
+Choose one edition per skills folder: both editions declare the same `name` values, so installing both into one folder would collide. On Windows PowerShell, use `Copy-Item -Recurse` instead of `cp`.
 
 ## Usage
 
 Each skill has an entry point `SKILL.md` with its workflow, `references/` for rules and rubrics, `scripts/` for deterministic checks, and `assets/` for templates and scorecards.
+
+Examples below use `skills/`; replace `skills/` with `skills_en/` to run the English edition.
 
 ```bash
 # Validate a skill directory
@@ -80,7 +88,7 @@ Set `PYTHONIOENCODING=utf-8` when running scripts in a Windows console that does
 
 ## Architecture
 
-The four skills are independent: no shared runtime code, no cross-skill imports, and no build pipeline. Scripts consume Markdown, JSON scorecards, and CSV evaluation sets directly from the repository. `quality-open-source` is the only skill that prepares git commands, and it stops before pushing.
+The four skills are independent in each edition: no shared runtime code, no cross-skill imports, and no build pipeline. `skills/` and `skills_en/` are parallel translations with identical file sets and contracts, not two different implementations. Scripts consume Markdown, JSON scorecards, and CSV evaluation sets directly from the repository. `quality-open-source` is the only skill that prepares git commands, and it stops before pushing.
 
 ## Requirements
 
@@ -90,14 +98,15 @@ The four skills are independent: no shared runtime code, no cross-skill imports,
 | runtime deps | Python standard library; PyYAML optional for `quality-plugin-maker` |
 | platform | Windows, macOS, Linux |
 | license | MIT |
-| current version | 1.0.0 |
+| current version | 1.1.0 |
+| editions | Chinese (`skills/`), English (`skills_en/`) |
 
 ## Limitations
 
 - Static scripts cannot verify runtime behavior, lifecycle cleanup, HTTP authentication, or real user trigger rates; those require manual or installation testing.
 - `quality-open-source` rule text self-matches its own pattern library during `audit_release.py`; hits must be reviewed in context, not treated as automatic leaks.
 - `skills/quality-plugin-maker/scripts/self_check.py` writes temporary files to the system temp directory and needs a writable temp location.
-- License screening is an engineering pre-check, not legal advice; GitHub About, Topics, and Social preview need manual confirmation after the repository exists.
+- License screening is an engineering pre-check, not legal advice; GitHub About and Topics are configured, while Social preview (1280×640) still needs manual confirmation in repository settings.
 
 ## Security
 
@@ -105,7 +114,7 @@ All scripts run locally and read only files inside the paths you pass. They do n
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep each skill self-contained, update its `SKILL.md` and `CHANGELOG.md` together with any rule or script change, and include evidence for new checks. By contributing, you agree that your contribution is distributed under the MIT license in [LICENSE](LICENSE).
+Issues and pull requests are welcome. Keep each skill self-contained, update its `SKILL.md` and `CHANGELOG.md` together with any rule or script change, include evidence for new checks, and keep `skills/` and `skills_en/` in sync. By contributing, you agree that your contribution is distributed under the MIT license in [LICENSE](LICENSE).
 
 ## License
 

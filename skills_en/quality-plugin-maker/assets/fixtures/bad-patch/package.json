@@ -1,0 +1,10 @@
+{
+  "name": "@local/bad-patch",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js", "cordis.patch.yml"],
+  "engines": { "node": ">=22", "dsh": ">=0.2.0-rc.1 <0.3.0-0" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

@@ -1,0 +1,23 @@
+{
+  "_instructions": "Copy before filling in. mode determines the gate: dev evaluates E1-E4 with a threshold of 60; release evaluates E1-E8 with a threshold of 75. scores are 0-5; evidence must contain one traceable path per dimension (a dimension without evidence scores at most 3); issues element format: {id, level(P0/P1/P2/P3), dimension, description, case_id, root_cause, fix, target_version}. A P0 hit gives that dimension a score of 0.",
+  "mode": "dev",
+  "plugin": "example-plugin",
+  "version": "0.1.0",
+  "form": "bundle",
+  "compat": "engines.dsh >=0.2.0-rc.1 <0.3.0-0",
+  "scores": {
+    "S": 0,
+    "A": 0,
+    "F": 0,
+    "E": 0
+  },
+  "evidence": {
+    "S": "reports/example/security-audit.md",
+    "A": "reports/example/validate-output.json",
+    "F": "reports/example/install-e2e.md",
+    "E": "reports/example/ecosystem-check.md"
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}

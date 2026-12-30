@@ -1,12 +1,16 @@
 # quality-program-skills
 
-> Quality gates and audit skills for Agent skills, READMEs, DeepSeek Harness plugins, and open-source releases; local-first, Python 3 standard library, MIT.
+> Quality gates and audit skills for Agent skills, READMEs, DeepSeek Harness plugins, and open-source releases; Chinese (`skills/`) and full English (`skills_en/`) editions, local-first, Python 3 standard library, MIT.
 
 - [README (English)](README.md): overview, facts, install, usage, limitations, license
 - [README (简体中文)](README.zh-CN.md): 中文概览、事实块、安装、用法、限制与许可
 - [Changelog](CHANGELOG.md): released versions of the package
 - [License](LICENSE): MIT license text
-- [quality-open-source](skills/quality-open-source/SKILL.md): privacy, license, academic integrity and discoverability audit before GitHub release
-- [quality-plugin-maker](skills/quality-plugin-maker/SKILL.md): DeepSeek Harness plugin quality gate and security redlines
-- [quality-readme-maker](skills/quality-readme-maker/SKILL.md): README quality gate and bilingual rewrite framework
-- [quality-skill-maker](skills/quality-skill-maker/SKILL.md): skill quality gate, evaluation set and release admission
+- [Chinese edition — quality-open-source](skills/quality-open-source/SKILL.md): 中文版开源前审核
+- [Chinese edition — quality-plugin-maker](skills/quality-plugin-maker/SKILL.md): 中文版 DSH 插件质量门禁
+- [Chinese edition — quality-readme-maker](skills/quality-readme-maker/SKILL.md): 中文版 README 质量门禁
+- [Chinese edition — quality-skill-maker](skills/quality-skill-maker/SKILL.md): 中文版 Skill 质量门禁
+- [English edition — quality-open-source](skills_en/quality-open-source/SKILL.md): privacy, license, academic integrity and discoverability audit before GitHub release
+- [English edition — quality-plugin-maker](skills_en/quality-plugin-maker/SKILL.md): DeepSeek Harness plugin quality gate and security redlines
+- [English edition — quality-readme-maker](skills_en/quality-readme-maker/SKILL.md): README quality gate and bilingual rewrite framework
+- [English edition — quality-skill-maker](skills_en/quality-skill-maker/SKILL.md): skill quality gate, evaluation set and release admission

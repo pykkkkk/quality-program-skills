@@ -1,3 +1,26 @@
+# quality-program-skills 1.1.0
+
+新增全英文版四个 Skill（`skills_en/`），与中文版（`skills/`）保持相同文件集、规则码、阈值与契约。
+
+## 新增
+
+- `skills_en/` 下提供 `quality-open-source`、`quality-plugin-maker`、`quality-readme-maker`、`quality-skill-maker` 的全英文版，共 69 个文件，与中文版逐文件对应。
+- 中英 README 与 `llms.txt` 更新为双语版本说明，版本徽章升至 1.1.0。
+
+## 修复
+
+- 英文版 `quality-open-source` 的发布说明结构检查同步为 Added / Fixed / Verified，与英文 `changelog-format.md` 自洽；中文检测词仅保留于功能性正则并附英文注释。
+
+## 验证
+
+- 四个英文 Skill 的 `validate_skill.py` 校验 4/4 PASS（0 errors、0 warnings）；`quality-readme-maker` 英文自检 13/13 通过。
+- 英文版插件夹具正负例退出码 0/0/1/1；`audit_release.py` 与 `discoverability_audit.py --local-only` 在发布目录实测 PASS。
+- 中文版功能与门禁阈值未改动，两套版本文件集逐文件对齐。
+
+---
+
+# 历史版本
+
 # quality-program-skills 1.0.0
 
 发布四个独立、本地优先的质量门禁 Skill，覆盖开源发布、DSH 插件、README 与 Skill 交付前的审核与评分。

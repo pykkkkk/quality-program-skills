@@ -4,7 +4,7 @@ quality-program-skills 是四个本地优先的质量门禁集合，面向 Agent
 
 [English](README.md)
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](README.zh-CN.md)
 
@@ -25,6 +25,11 @@ quality-program-skills 是四个本地优先的质量门禁集合，面向 Agent
 
 ## 功能特性
 
+提供两套完整且平行的版本，文件集、规则码、阈值与契约完全一致：
+
+- `skills/` — 中文版
+- `skills_en/` — 全英文版
+
 | Skill | 检查内容 |
 | --- | --- |
 | `quality-open-source` | 隐私痕迹、License 兼容性、学术来源与致谢、可检索性、本地 git 准备；绝不执行 push。 |
@@ -34,12 +39,12 @@ quality-program-skills 是四个本地优先的质量门禁集合，面向 Agent
 
 ## 快速开始
 
-把需要的 skill 目录复制到 Agent 的 skills 目录，然后在包根目录运行检查脚本：
+把需要的 skill 目录复制到 Agent 的 skills 目录，然后在包根目录运行检查脚本（下方以英文版为例）：
 
 ```bash
-python skills/quality-skill-maker/scripts/validate_skill.py skills/quality-skill-maker
-python skills/quality-readme-maker/scripts/self_check.py
-python skills/quality-open-source/scripts/audit_release.py skills/quality-open-source
+python skills_en/quality-skill-maker/scripts/validate_skill.py skills_en/quality-skill-maker
+python skills_en/quality-readme-maker/scripts/self_check.py
+python skills_en/quality-open-source/scripts/audit_release.py skills_en/quality-open-source
 ```
 
 预期结果：`validate_skill.py` 输出 `PASS (0 errors, 0 warnings)`，`self_check.py` 输出 `"passed": true`，`audit_release.py` 输出规则命中项供人工复核，而不是自动判定泄露。
@@ -50,14 +55,17 @@ python skills/quality-open-source/scripts/audit_release.py skills/quality-open-s
 
 ```bash
 # 克隆仓库后，把需要的 skill 目录复制到你的 skills 目录
-cp -r skills/* <your-skills-dir>/
+cp -r skills_en/* <your-skills-dir>/   # 全英文版
+# 或：cp -r skills/* <your-skills-dir>/  # 中文版
 ```
 
-Windows PowerShell 请使用 `Copy-Item -Recurse` 代替 `cp`。
+同一个 skills 目录只选一套版本：两套版本的 `name` 相同，同时安装会冲突。Windows PowerShell 请使用 `Copy-Item -Recurse` 代替 `cp`。
 
 ## 用法
 
 每个 skill 以 `SKILL.md` 为入口，包含工作流、`references/` 规则与量规、`scripts/` 确定性检查，以及 `assets/` 模板与评分卡。
+
+下方示例使用 `skills/`；把 `skills/` 换成 `skills_en/` 即运行全英文版。
 
 ```bash
 # 校验 skill 目录
@@ -80,7 +88,7 @@ python skills/quality-plugin-maker/scripts/score.py --input <scorecard.json> --f
 
 ## 架构
 
-四个 skill 相互独立：无共享运行时代码、无跨 skill 导入、无构建链路。脚本直接读取 Markdown、JSON 评分卡与 CSV 评测集。`quality-open-source` 是唯一会生成 git 指令的 skill，且停在 push 之前。
+每套版本中的四个 skill 相互独立：无共享运行时代码、无跨 skill 导入、无构建链路。`skills/` 与 `skills_en/` 是同一套契约的平行翻译，而非两套不同实现。脚本直接读取 Markdown、JSON 评分卡与 CSV 评测集。`quality-open-source` 是唯一会生成 git 指令的 skill，且停在 push 之前。
 
 ## 环境要求
 
@@ -90,14 +98,15 @@ python skills/quality-plugin-maker/scripts/score.py --input <scorecard.json> --f
 | runtime deps | Python 标准库；`quality-plugin-maker` 可选 PyYAML |
 | platform | Windows、macOS、Linux |
 | license | MIT |
-| current version | 1.0.0 |
+| current version | 1.1.0 |
+| editions | 中文（`skills/`）、全英文（`skills_en/`） |
 
 ## 限制
 
 - 静态脚本无法判定运行时行为、生命周期清理、HTTP 鉴权与真实触发率，需要人工或安装实测。
 - `quality-open-source` 的规则文本会被 `audit_release.py` 自身的模式库命中，须结合上下文复核，不能自动等同于真实泄露。
 - `skills/quality-plugin-maker/scripts/self_check.py` 会在系统临时目录写文件，需要可写的临时目录。
-- License 筛查属于工程层面预检，不构成法律意见；GitHub About、Topics 与 Social preview 须在仓库创建后人工确认。
+- License 筛查属于工程层面预检，不构成法律意见；GitHub About 与 Topics 已设置，Social preview（1280×640）仍需在仓库 Settings 人工确认。
 
 ## 安全与权限
 
@@ -105,7 +114,7 @@ python skills/quality-plugin-maker/scripts/score.py --input <scorecard.json> --f
 
 ## 贡献
 
-欢迎提交 Issue 与 Pull Request。每个 skill 保持自包含；修改规则或脚本时同步更新 `SKILL.md` 与 `CHANGELOG.md`，并为新检查提供证据。提交即表示同意按 [LICENSE](LICENSE) 中的 MIT 许可分发贡献。
+欢迎提交 Issue 与 Pull Request。每个 skill 保持自包含；修改规则或脚本时同步更新 `SKILL.md` 与 `CHANGELOG.md`，为新检查提供证据，并保持 `skills/` 与 `skills_en/` 同步。提交即表示同意按 [LICENSE](LICENSE) 中的 MIT 许可分发贡献。
 
 ## 许可
 

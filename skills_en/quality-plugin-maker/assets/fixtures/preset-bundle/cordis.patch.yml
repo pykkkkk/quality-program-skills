@@ -1,0 +1,13 @@
+- insert:
+    - id: preset-demo
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: demo
+        name: Demo
+        description: Fixture preset with a persona only.
+        order: 10
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You answer briefly.

@@ -1,0 +1,21 @@
+{
+  "_instructions": "After copying, fill in 0-5 scores and booleans for the five hard requirements. h1-h5 in hard_requirements correspond to: solid facts, visually rich, accessible to beginners and experts, English-Chinese bilingual, >=3 badges (version/license/platform). Each issues entry uses the format: {id, level(P0/P1/P2/P3), dimension, description, fix}.",
+  "project": "example-project",
+  "scores": {
+    "T": 0,
+    "R": 0,
+    "A": 0,
+    "C": 0,
+    "E": 0
+  },
+  "hard_requirements": {
+    "h1": false,
+    "h2": false,
+    "h3": false,
+    "h4": false,
+    "h5": false
+  },
+  "blockers": [],
+  "issues": [],
+  "notes": ""
+}
